@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Gutachtenstil – Methode der juristischen Fallprüfung</title>
+<style>
+  :root {
+    --s1: #1d4ed8; --s1l: #dbeafe; --s1m: #93c5fd;
+    --s2: #7c3aed; --s2l: #ede9fe; --s2m: #c4b5fd;
+    --s3: #c2410c; --s3l: #fff7ed; --s3m: #fdba74;
+    --s4: #15803d; --s4l: #dcfce7; --s4m: #86efac;
+    --bg: #f8f5ff; --card: #ffffff;
+    --border: #e2d9f3; --text: #1e1b2e;
+    --muted: #6b7280; --header: #4c1d95;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* ── HEADER ── */
+  header { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%); color: #fff; padding: 2.5rem 2rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: '§'; position: absolute; right: 3rem; top: -1rem; font-size: 8rem; opacity: .08; font-weight: 900; }
+  header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -.5px; }
+  header p { font-size: 1.05rem; opacity: .85; margin-top: .4rem; }
+  .badge-row { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); border-radius: 99px; padding: .2rem .85rem; font-size: .78rem; font-weight: 600; letter-spacing: .5px; }
+
+  /* ── LAYOUT ── */
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  section { margin-bottom: 3rem; }
+
+  /* ── SECTION TITLE ── */
+  .sec-title { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.4rem; }
+  .sec-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: #fff; flex-shrink: 0; }
+  .sec-title h2 { font-size: 1.4rem; font-weight: 700; }
+
+  /* ── THEORY ── */
+  .theory-intro { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem 1.8rem; margin-bottom: 1.5rem; }
+  .theory-intro p { color: var(--text); font-size: .97rem; }
+  .theory-intro p + p { margin-top: .6rem; }
+  .key-q { display: inline-block; background: #ede9fe; border-left: 4px solid var(--s2); border-radius: 6px; padding: .5rem 1rem; margin-top: .8rem; font-weight: 700; color: var(--s2); font-size: .95rem; }
+
+  .steps-flow { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1rem; }
+  @media (max-width:700px) { .steps-flow { grid-template-columns: 1fr 1fr; } }
+  .step-card { border-radius: 12px; padding: 1.2rem; position: relative; overflow: hidden; }
+  .step-card::before { content: ''; position: absolute; right: -1rem; bottom: -1rem; width: 4.5rem; height: 4.5rem; border-radius: 50%; opacity: .15; }
+  .step-card.s1 { background: var(--s1l); border: 2px solid var(--s1m); }
+  .step-card.s1::before { background: var(--s1); }
+  .step-card.s2 { background: var(--s2l); border: 2px solid var(--s2m); }
+  .step-card.s2::before { background: var(--s2); }
+  .step-card.s3 { background: var(--s3l); border: 2px solid var(--s3m); }
+  .step-card.s3::before { background: var(--s3); }
+  .step-card.s4 { background: var(--s4l); border: 2px solid var(--s4m); }
+  .step-card.s4::before { background: var(--s4); }
+  .step-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+  .step-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+  .step-card h3 { font-size: .95rem; font-weight: 700; margin: .15rem 0 .4rem; }
+  .step-card p { font-size: .82rem; color: #374151; }
+
+  .schema-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.2rem; align-items: center; }
+  .schema-box .lbl { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .schema-box .qs { font-weight: 700; color: var(--header); font-size: .95rem; }
+  .schema-q-title { grid-column: 1/-1; font-size: .9rem; font-weight: 700; color: var(--s2); margin-bottom: .4rem; }
+
+  /* ── FALL CARD ── */
+  .fall-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(76,29,149,.07); }
+  .fall-header { padding: 1.2rem 1.5rem; color: #fff; }
+  .fall-header h2 { font-size: 1.15rem; font-weight: 700; }
+  .fall-header .para { font-size: .85rem; opacity: .85; margin-top: .2rem; }
+  .fall-body { padding: 1.4rem 1.5rem; }
+
+  /* ── SACHVERHALT ── */
+  .sachverhalt { background: #fafaf9; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.4rem; font-size: .9rem; }
+  .sachverhalt strong { color: var(--header); }
+  .sachverhalt-title { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .4rem; }
+
+  /* ── AUFGABE LABEL ── */
+  .aufgabe-label { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: .5rem; }
+
+  /* ── PROGRESS BAR ── */
+  .prog-row { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+  .prog-track { flex: 1; height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; transition: width .3s; }
+  .prog-text { font-size: .8rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* ── FALL 1: CARD SLOTS ── */
+  .slots-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .8rem; margin-bottom: 1.2rem; }
+  @media (max-width:600px) { .slots-grid { grid-template-columns: 1fr; } }
+  .slot-box { border: 2px dashed #d1d5db; border-radius: 10px; padding: .85rem 1rem; min-height: 120px; cursor: pointer; transition: all .2s; position: relative; }
+  .slot-box:hover { border-color: #a855f7; background: #faf5ff; }
+  .slot-box.active { border-color: #a855f7; background: #fdf4ff; box-shadow: 0 0 0 3px rgba(168,85,247,.15); }
+  .slot-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; margin-bottom: .5rem; display: flex; align-items: center; gap: .4rem; }
+  .slot-badge { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 800; color: #fff; }
+  .slot-empty { color: #9ca3af; font-size: .85rem; font-style: italic; }
+  .slot-filled-card { border-radius: 7px; padding: .7rem .85rem; font-size: .83rem; cursor: pointer; position: relative; }
+  .slot-filled-card.correct { outline: 2px solid #15803d; }
+  .slot-filled-card.wrong { outline: 2px solid #dc2626; }
+
+  /* ── FALL 1: CARD POOL ── */
+  .card-pool { display: grid; grid-template-columns: repeat(2,1fr); gap: .8rem; margin-bottom: 1.2rem; }
+  @media (max-width:600px) { .card-pool { grid-template-columns: 1fr; } }
+  .pool-card { border: 2px solid #e5e7eb; border-radius: 10px; padding: .85rem 1rem; cursor: pointer; font-size: .85rem; transition: all .2s; background: var(--card); }
+  .pool-card:hover { border-color: #a855f7; background: #faf5ff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(168,85,247,.1); }
+  .pool-card.selected { border-color: #a855f7; background: #fdf4ff; box-shadow: 0 0 0 3px rgba(168,85,247,.2); }
+
+  /* ── FALL 2: BUCKETS ── */
+  .buckets-grid { display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1.2rem; }
+  .bucket { border: 2px dashed #d1d5db; border-radius: 10px; padding: .75rem 1rem; min-height: 3.2rem; cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: .8rem; }
+  .bucket:hover { border-color: #a855f7; background: #faf5ff; }
+  .bucket.active { border-color: #a855f7; background: #fdf4ff; box-shadow: 0 0 0 3px rgba(168,85,247,.12); }
+  .bucket-label { font-size: .77rem; font-weight: 700; white-space: nowrap; min-width: 220px; }
+  .bucket-chip { flex: 1; border-radius: 6px; padding: .4rem .7rem; font-size: .82rem; cursor: pointer; }
+  .bucket-chip.correct { outline: 2px solid #15803d; }
+  .bucket-chip.wrong { outline: 2px solid #dc2626; }
+  .bucket-empty { color: #9ca3af; font-size: .82rem; font-style: italic; }
+
+  /* ── FALL 2: CHIPS POOL ── */
+  .chips-pool { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.2rem; }
+  .pool-chip { border: 2px solid #e5e7eb; border-radius: 8px; padding: .45rem .9rem; cursor: pointer; font-size: .83rem; transition: all .2s; background: var(--card); }
+  .pool-chip:hover { border-color: #a855f7; background: #faf5ff; transform: translateY(-1px); }
+  .pool-chip.selected { border-color: #a855f7; background: #fdf4ff; box-shadow: 0 0 0 3px rgba(168,85,247,.2); }
+
+  /* ── CHECK BUTTON ── */
+  .check-row { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
+  .btn-check { padding: .7rem 1.8rem; border-radius: 8px; font-weight: 700; font-size: .95rem; cursor: pointer; border: none; background: var(--s2); color: #fff; transition: all .2s; }
+  .btn-check:hover:not(:disabled) { background: #6d28d9; transform: translateY(-1px); }
+  .btn-check:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+  .btn-reset { padding: .7rem 1.2rem; border-radius: 8px; font-size: .88rem; cursor: pointer; border: 1px solid #d1d5db; background: transparent; color: var(--muted); transition: all .2s; }
+  .btn-reset:hover { border-color: #9ca3af; color: var(--text); }
+  .score-badge { border-radius: 8px; padding: .5rem 1rem; font-weight: 700; font-size: .9rem; display: none; }
+  .score-badge.show { display: block; }
+  .score-badge.perfect { background: var(--s4l); color: #166534; }
+  .score-badge.good { background: #fef9c3; color: #854d0e; }
+  .score-badge.bad { background: #fee2e2; color: #991b1b; }
+
+  /* ── SOLUTION ── */
+  .loesung { display: none; margin-top: 1.4rem; border-top: 1px solid var(--border); padding-top: 1.4rem; }
+  .loesung.show { display: block; }
+  .loe-title { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+  .loe-step { border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: .7rem; font-size: .88rem; }
+  .loe-step-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; opacity: .7; }
+  .loe-step-title { font-weight: 700; font-size: .95rem; margin: .1rem 0 .4rem; }
+  .loe-step p { line-height: 1.6; }
+
+  .loe-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-bottom: .5rem; }
+  .loe-table th { background: var(--s2l); color: var(--s2); font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; padding: .5rem .8rem; text-align: left; }
+  .loe-table td { padding: .55rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .loe-table tr:last-child td { border-bottom: none; }
+  .loe-table .check { color: #15803d; font-weight: 700; }
+  .loe-table .r { font-size: .75rem; color: var(--muted); }
+
+  /* ── INSTRUCTION ── */
+  .hint { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: .65rem 1rem; font-size: .82rem; color: #14532d; margin-bottom: 1rem; display: flex; gap: .5rem; align-items: flex-start; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚖ Der Gutachtenstil</h1>
+  <p>Methode der juristischen Fallprüfung</p>
+  <div class="badge-row">
+    <span class="badge">§ 433 II BGB</span>
+    <span class="badge">§ 823 I BGB</span>
+    <span class="badge">Klasse 12 WR-G9</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1: THEORIE
+     ═══════════════════════════════════════════════ -->
+<section id="theorie">
+  <div class="sec-title">
+    <div class="sec-num" style="background:#4c1d95">📖</div>
+    <h2>Was ist der Gutachtenstil?</h2>
+  </div>
+
+  <div class="theory-intro">
+    <p>Der <strong>Gutachtenstil</strong> ist die standardisierte Methode, mit der Juristen einen Rechtssachverhalt prüfen und lösen. Er zeichnet sich durch eine präzise, logisch aufgebaute Struktur aus: Erst wird eine <em>Hypothese</em> aufgestellt, dann werden die rechtlichen Voraussetzungen definiert und auf den Sachverhalt angewendet – am Ende steht ein klares Ergebnis.</p>
+    <p>Im Mittelpunkt jeder Prüfung steht die <strong>Anspruchsgrundlage</strong>: Welche Norm gibt dem Anspruchsteller ein Recht gegen eine andere Person?</p>
+    <div class="key-q">🔑 Leitfrage: <em>Wer</em> will <em>was</em> von <em>wem</em> aus <em>welcher Norm</em>?</div>
+  </div>
+
+  <div class="steps-flow">
+    <div class="step-card s1">
+      <div class="step-icon">💡</div>
+      <div class="step-num">Schritt 1</div>
+      <h3>Obersatz</h3>
+      <p>Hypothese: Wer könnte welchen Anspruch gegen wen aus welcher Norm haben? Endet immer mit dem Wort <em>„haben"</em>.</p>
+    </div>
+    <div class="step-card s2">
+      <div class="step-icon">📋</div>
+      <div class="step-num">Schritt 2</div>
+      <h3>Voraussetzungen &amp; Definitionen</h3>
+      <p>Welche Tatbestandsmerkmale müssen vorliegen? Jedes Merkmal wird definiert (abstrakt, allgemein).</p>
+    </div>
+    <div class="step-card s3">
+      <div class="step-icon">🔍</div>
+      <div class="step-num">Schritt 3</div>
+      <h3>Subsumtion</h3>
+      <p>Sachverhalt ↔ Definition: Liegen die definierten Merkmale im konkreten Fall vor? Übertragung auf die Tatsachen.</p>
+    </div>
+    <div class="step-card s4">
+      <div class="step-icon">✅</div>
+      <div class="step-num">Schritt 4</div>
+      <h3>Ergebnis</h3>
+      <p>Klare Schlussfolgerung: Die Hypothese aus dem Obersatz wird bestätigt oder verneint. „Folglich …"</p>
+    </div>
+  </div>
+
+  <div class="schema-box">
+    <span class="schema-q-title" style="grid-column:1/-1">🗺 Das Prüfungsschema im Überblick</span>
+    <span class="lbl">Obersatz</span><span class="qs">„X könnte gegen Y einen Anspruch auf … aus § … BGB haben."</span>
+    <span class="lbl">Voraussetzungen</span><span class="qs">„Voraussetzung ist, dass …" → Definition der Tatbestandsmerkmale</span>
+    <span class="lbl">Subsumtion</span><span class="qs">„Im vorliegenden Fall …" → Sachverhalt in die Definition einsetzen</span>
+    <span class="lbl">Ergebnis</span><span class="qs">„Folglich …" → Klare Aussage, ob der Anspruch besteht</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2: FALL 1 – KAUFVERTRAG
+     ═══════════════════════════════════════════════ -->
+<section id="fall1">
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--s1)">1</div>
+    <h2>Übung: Fall 1 – Der Kaufvertrag</h2>
+  </div>
+
+  <div class="fall-card">
+    <div class="fall-header" style="background:linear-gradient(135deg,var(--s1),#2563eb)">
+      <h2>Viktor (V) gegen Kurt (K) – § 433 II BGB</h2>
+      <div class="para">Anspruch auf Kaufpreiszahlung aus Kaufvertrag</div>
+    </div>
+    <div class="fall-body">
+
+      <div class="sachverhalt">
+        <div class="sachverhalt-title">📄 Sachverhalt</div>
+        <p><strong>Viktor</strong> bietet seinem Bekannten <strong>Kurt</strong> sein Fahrzeug zum Preis von 5.000 € zum Kauf an. Kurt freut sich über das günstige Angebot, glaubt ein Schnäppchen zu machen und nimmt das Angebot sofort an. Später weigert sich Kurt zu zahlen, weil er meint, das Auto sei nicht so viel wert.</p>
+        <p style="margin-top:.5rem"><em>Hat Viktor gegen Kurt einen Anspruch auf Zahlung des Kaufpreises?</em></p>
+      </div>
+
+      <div class="aufgabe-label">🧩 Aufgabe: Bringe die vier Textblöcke in die richtige Reihenfolge</div>
+      <div class="hint">💡 Klicke zuerst auf einen <strong>Textblock</strong>, dann auf den passenden <strong>Schritt</strong>, um ihn dort einzusetzen. Erst wenn alle vier Blöcke platziert sind, wird der „Überprüfen"-Button freigeschaltet.</div>
+
+      <div class="prog-row">
+        <div class="prog-track"><div class="prog-fill" id="prog1-fill" style="width:0%;background:var(--s1)"></div></div>
+        <div class="prog-text" id="prog1-text">0 / 4 platziert</div>
+      </div>
+
+      <!-- POOL -->
+      <div class="aufgabe-label">Textblöcke (Schüttelbehälter):</div>
+      <div class="card-pool" id="pool1"></div>
+
+      <!-- SLOTS -->
+      <div class="aufgabe-label" style="margin-top:1rem">Schritte des Gutachtenstils:</div>
+      <div class="slots-grid" id="slots1"></div>
+
+      <div class="check-row">
+        <button class="btn-check" id="check1-btn" disabled onclick="check1()">Überprüfen</button>
+        <button class="btn-reset" onclick="reset1()">↺ Zurücksetzen</button>
+        <div class="score-badge" id="score1"></div>
+      </div>
+
+      <div class="loesung" id="loe1">
+        <div class="loe-title">✔ Musterlösung – Fall 1 (§ 433 II BGB)</div>
+        <div class="loe-step" style="background:var(--s1l);border:1px solid var(--s1m)">
+          <div class="loe-step-num" style="color:var(--s1)">Schritt 1</div>
+          <div class="loe-step-title" style="color:var(--s1)">Obersatz</div>
+          <p>V könnte gegen K einen Anspruch auf Zahlung des Kaufpreises in Höhe von 5.000 € aus dem Kaufvertrag gem. <strong>§ 433 II BGB</strong> haben. Voraussetzung ist, dass zwischen Viktor und Kurt ein Kaufvertrag zustande gekommen ist.</p>
+        </div>
+        <div class="loe-step" style="background:var(--s2l);border:1px solid var(--s2m)">
+          <div class="loe-step-num" style="color:var(--s2)">Schritt 2</div>
+          <div class="loe-step-title" style="color:var(--s2)">Voraussetzungen &amp; Definitionen</div>
+          <p>Ein Kaufvertrag kommt durch zwei inhaltlich übereinstimmende, aufeinander bezogene, wirksame Willenserklärungen – <strong>Angebot</strong> (§ 145 BGB) und <strong>Annahme</strong> (§ 147 BGB) – zustande. Die Willenserklärungen müssen die wesentlichen Bestandteile enthalten: Vertragsparteien, Kaufgegenstand und Kaufpreis.</p>
+        </div>
+        <div class="loe-step" style="background:var(--s3l);border:1px solid var(--s3m)">
+          <div class="loe-step-num" style="color:var(--s3)">Schritt 3</div>
+          <div class="loe-step-title" style="color:var(--s3)">Subsumtion</div>
+          <p>Viktor bietet sein Fahrzeug für 5.000 € an. Das Angebot enthält alle wesentlichen Elemente (Parteien, Gegenstand, Preis). Kurt erklärt ausdrücklich die Annahme. Weder Kurts Begeisterung noch seine Einschätzung als „Schnäppchen" haben rechtliche Relevanz für die Wirksamkeit des Vertrages.</p>
+        </div>
+        <div class="loe-step" style="background:var(--s4l);border:1px solid var(--s4m)">
+          <div class="loe-step-num" style="color:var(--s4)">Schritt 4</div>
+          <div class="loe-step-title" style="color:var(--s4)">Ergebnis</div>
+          <p>Zwischen Viktor und Kurt ist ein Kaufvertrag zustande gekommen. <strong>Viktor hat gegen Kurt einen Anspruch auf Kaufpreiszahlung in Höhe von 5.000 € gem. § 433 II BGB.</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3: FALL 2 – § 823 I BGB
+     ═══════════════════════════════════════════════ -->
+<section id="fall2">
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--s3)">2</div>
+    <h2>Übung: Fall 2 – Die Körperverletzung</h2>
+  </div>
+
+  <div class="fall-card">
+    <div class="fall-header" style="background:linear-gradient(135deg,var(--s3),#ea580c)">
+      <h2>Bernd (B) gegen Stefan (S) – § 823 I BGB</h2>
+      <div class="para">Anspruch auf Schadensersatz aus unerlaubter Handlung</div>
+    </div>
+    <div class="fall-body">
+
+      <div class="sachverhalt">
+        <div class="sachverhalt-title">📄 Sachverhalt</div>
+        <p><strong>Stefan</strong> schlägt <strong>Bernd</strong> ohne Vorwarnung mit der Faust ins Gesicht. Bernd erleidet dabei einen Nasenbeinbruch und seine Brille wird irreparabel zerstört. Bernd muss ins Krankenhaus und braucht eine neue Brille.</p>
+        <p style="margin-top:.5rem"><em>Hat Bernd gegen Stefan einen Schadensersatzanspruch aus § 823 I BGB?</em></p>
+      </div>
+
+      <div class="aufgabe-label">🧩 Aufgabe: Ordne die Subsumtionen den richtigen Tatbestandsmerkmalen zu</div>
+      <div class="hint">💡 Klicke auf einen <strong>Subsumtions-Chip</strong>, dann auf das passende <strong>Tatbestandsmerkmal</strong>. Erst wenn alle 8 Chips zugeordnet wurden, erscheint der „Überprüfen"-Button.</div>
+
+      <div class="prog-row">
+        <div class="prog-track"><div class="prog-fill" id="prog2-fill" style="width:0%;background:var(--s3)"></div></div>
+        <div class="prog-text" id="prog2-text">0 / 8 platziert</div>
+      </div>
+
+      <!-- CHIP POOL -->
+      <div class="aufgabe-label">Subsumtions-Chips (Schüttelbehälter):</div>
+      <div class="chips-pool" id="pool2"></div>
+
+      <!-- BUCKETS -->
+      <div class="aufgabe-label" style="margin-top:1rem">Tatbestandsmerkmale des § 823 I BGB:</div>
+      <div class="buckets-grid" id="buckets2"></div>
+
+      <div class="check-row">
+        <button class="btn-check" id="check2-btn" disabled onclick="check2()">Überprüfen</button>
+        <button class="btn-reset" onclick="reset2()">↺ Zurücksetzen</button>
+        <div class="score-badge" id="score2"></div>
+      </div>
+
+      <div class="loesung" id="loe2">
+        <div class="loe-title">✔ Musterlösung – Fall 2 (§ 823 I BGB)</div>
+        <p style="font-size:.88rem;margin-bottom:1rem">Anspruchsgrundlage: <strong>§ 823 I BGB</strong> – Bernd könnte gegen Stefan einen Anspruch auf Schadensersatz haben, weil Stefan sein absolutes Recht am Körper, der Gesundheit und an seinem Eigentum verletzt hat.</p>
+        <table class="loe-table">
+          <thead>
+            <tr><th>#</th><th>Tatbestandsmerkmal</th><th>Prüfung im Fall</th><th>Ergebnis</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Verletzungshandlung</strong></td>
+              <td>Stefan schlägt Bernd ins Gesicht → <em>aktives Tun</em></td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>2a</td>
+              <td><strong>Körper-/Gesundheitsverletzung</strong></td>
+              <td>Nasenbeinbruch = Eingriff in körperliche Integrität (Körper) + abweichender Körperzustand (Gesundheit)</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>2b</td>
+              <td><strong>Eigentumsverletzung</strong></td>
+              <td>Brille irreparabel zerbrochen → Bernd kann nicht mehr darüber verfügen</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Haftungsbegr. Kausalität</strong></td>
+              <td>Ohne Stefans Schlag: kein Nasenbeinbruch, keine Brillenzerstörung (conditio-sine-qua-non / Äquivalenztheorie)</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Widerrechtlichkeit</strong></td>
+              <td>Keine Rechtfertigungsgründe (Notwehr, Notstand) erkennbar → Stefan handelte widerrechtlich</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Verschulden (Vorsatz)</strong></td>
+              <td>Absichtlicher Schlag = wissentlich und willentlich → Vorsatz i.S.d. § 276 I BGB</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><strong>Schaden</strong></td>
+              <td>Krankenhauskosten + neue Brille = unfreiwillige Vermögenseinbuße</td>
+              <td class="check">✔ ja</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>Haftungsausfüllende Kausalität</strong></td>
+              <td>Rechtsgutsverletzung (Nasenbeinbruch / Brille) ursächlich für den Vermögensschaden</td>
+              <td class="check">✔ ja</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="loe-step" style="background:var(--s4l);border:1px solid var(--s4m);margin-top:.8rem">
+          <div class="loe-step-title" style="color:var(--s4)">⚖ Ergebnis</div>
+          <p>Alle Tatbestandsmerkmale des § 823 I BGB sind erfüllt. <strong>Bernd hat gegen Stefan einen Anspruch auf Schadensersatz gem. § 823 I BGB.</strong> Der Umfang des Schadensersatzes richtet sich nach §§ 249 ff. BGB (Krankenhauskosten + Brille).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DATA
+   ═══════════════════════════════════════════════════════ */
+
+// FALL 1: 4 Karten → 4 Schritte
+const KARTEN1 = [
+  {
+    id: 'k1',
+    text: 'V könnte gegen K einen Anspruch auf Zahlung des Kaufpreises in Höhe von 5.000 € aus dem Kaufvertrag gem. § 433 II BGB haben. Voraussetzung ist, dass zwischen Viktor und Kurt ein Kaufvertrag zustande gekommen ist.',
+    correctSlot: 1
+  },
+  {
+    id: 'k2',
+    text: 'Ein Kaufvertrag kommt durch zwei inhaltlich übereinstimmende, aufeinander bezogene, wirksame Willenserklärungen – Angebot (§ 145 BGB) und Annahme (§ 147 BGB) – zustande. Sie müssen Vertragsparteien, Kaufgegenstand und Kaufpreis enthalten.',
+    correctSlot: 2
+  },
+  {
+    id: 'k3',
+    text: 'Viktor bietet sein Fahrzeug für 5.000 € an. Das Angebot enthält alle wesentlichen Elemente. Kurt erklärt ausdrücklich die Annahme. Weder seine Begeisterung noch die Einschätzung als „Schnäppchen" sind rechtlich relevant.',
+    correctSlot: 3
+  },
+  {
+    id: 'k4',
+    text: 'Zwischen Viktor und Kurt ist ein Kaufvertrag zustande gekommen. Viktor hat gegen Kurt einen Anspruch auf Kaufpreiszahlung in Höhe von 5.000 € gem. § 433 II BGB.',
+    correctSlot: 4
+  }
+];
+
+const SLOTS1 = [
+  { id: 1, label: 'Schritt 1: Obersatz',                          color: 'var(--s1)', bg: 'var(--s1l)', border: 'var(--s1m)' },
+  { id: 2, label: 'Schritt 2: Voraussetzungen & Definitionen',    color: 'var(--s2)', bg: 'var(--s2l)', border: 'var(--s2m)' },
+  { id: 3, label: 'Schritt 3: Subsumtion',                        color: 'var(--s3)', bg: 'var(--s3l)', border: 'var(--s3m)' },
+  { id: 4, label: 'Schritt 4: Ergebnis',                          color: 'var(--s4)', bg: 'var(--s4l)', border: 'var(--s4m)' }
+];
+
+// FALL 2: 8 Chips → 8 Buckets
+const CHIPS2 = [
+  { id: 'p1', text: 'Stefan schlug Bernd ins Gesicht → aktives Tun',                                 correctBucket: 'b1' },
+  { id: 'p2', text: 'Nasenbeinbruch = Eingriff in körperliche Integrität + abweichender Körperzustand', correctBucket: 'b2' },
+  { id: 'p3', text: 'Brille irreparabel zerbrochen → Bernd kann nicht mehr darüber verfügen',         correctBucket: 'b3' },
+  { id: 'p4', text: 'Ohne Stefans Schlag: kein Nasenbeinbruch, keine Brillenzerstörung (Äquivalenztheorie)', correctBucket: 'b4' },
+  { id: 'p5', text: 'Keine Notwehr, kein Notstand erkennbar → Stefan handelte widerrechtlich',        correctBucket: 'b5' },
+  { id: 'p6', text: 'Absichtlicher Schlag = wissentlich und willentlich → Vorsatz',                   correctBucket: 'b6' },
+  { id: 'p7', text: 'Krankenhauskosten + neue Brille = unfreiwillige Vermögenseinbuße',               correctBucket: 'b7' },
+  { id: 'p8', text: 'Rechtsgutsverletzung ursächlich für den Vermögensschaden',                       correctBucket: 'b8' }
+];
+
+const BUCKETS2 = [
+  { id: 'b1', label: '① Verletzungshandlung',               color: '#1e40af' },
+  { id: 'b2', label: '② Körper-/Gesundheitsverletzung',     color: '#6d28d9' },
+  { id: 'b3', label: '③ Eigentumsverletzung',               color: '#b45309' },
+  { id: 'b4', label: '④ Haftungsbegr. Kausalität',          color: '#0f766e' },
+  { id: 'b5', label: '⑤ Widerrechtlichkeit',                color: '#c2410c' },
+  { id: 'b6', label: '⑥ Verschulden (Vorsatz/Fahrlässigkeit)', color: '#7c3aed' },
+  { id: 'b7', label: '⑦ Schaden',                           color: '#15803d' },
+  { id: 'b8', label: '⑧ Haftungsausfüllende Kausalität',   color: '#1d4ed8' }
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+let st1 = { selected: null, placement: {}, checked: false }; // placement: cardId → slotId
+let st2 = { selected: null, placement: {}, checked: false }; // placement: chipId → bucketId
+
+/* ═══════════════════════════════════════════════════════
+   FALL 1 – RENDER
+   ═══════════════════════════════════════════════════════ */
+function render1() {
+  const pool = document.getElementById('pool1');
+  const slotsEl = document.getElementById('slots1');
+  const placed = Object.keys(st1.placement).length;
+  const poolCards = KARTEN1.filter(k => !Object.keys(st1.placement).includes(k.id));
+
+  // Pool
+  pool.innerHTML = '';
+  poolCards.forEach(card => {
+    const div = document.createElement('div');
+    div.className = 'pool-card' + (st1.selected === card.id ? ' selected' : '');
+    div.textContent = card.text;
+    div.onclick = () => { st1.selected = (st1.selected === card.id ? null : card.id); render1(); };
+    pool.appendChild(div);
+  });
+
+  // Slots
+  slotsEl.innerHTML = '';
+  SLOTS1.forEach(slot => {
+    const div = document.createElement('div');
+    div.className = 'slot-box' + (st1.selected !== null ? ' active' : '');
+    div.style.borderColor = st1.selected !== null ? '#a855f7' : '';
+    div.onclick = () => slotClick1(slot.id);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'slot-label';
+    lbl.innerHTML = `<span class="slot-badge" style="background:${slot.color}">${slot.id}</span>
+                     <span style="color:${slot.color}">${slot.label}</span>`;
+    div.appendChild(lbl);
+
+    const filledCard = KARTEN1.find(k => st1.placement[k.id] === slot.id);
+    if (filledCard) {
+      const fc = document.createElement('div');
+      fc.className = 'slot-filled-card';
+      fc.style.background = slot.bg;
+      fc.style.border = `1px solid ${slot.border}`;
+      if (st1.checked) {
+        fc.classList.add(filledCard.correctSlot === slot.id ? 'correct' : 'wrong');
+      }
+      fc.textContent = filledCard.text;
+      fc.onclick = (e) => { e.stopPropagation(); returnToPool1(filledCard.id); };
+      div.appendChild(fc);
+    } else {
+      const emp = document.createElement('div');
+      emp.className = 'slot-empty';
+      emp.textContent = '← Textblock hier einsetzen';
+      div.appendChild(emp);
+    }
+    slotsEl.appendChild(div);
+  });
+
+  // Progress
+  document.getElementById('prog1-fill').style.width = (placed / 4 * 100) + '%';
+  document.getElementById('prog1-text').textContent = placed + ' / 4 platziert';
+  document.getElementById('check1-btn').disabled = placed < 4;
+}
+
+function slotClick1(slotId) {
+  if (!st1.selected && !Object.values(st1.placement).includes(slotId)) return;
+  if (st1.selected) {
+    const prev = Object.keys(st1.placement).find(id => st1.placement[id] === slotId);
+    if (prev) delete st1.placement[prev];
+    st1.placement[st1.selected] = slotId;
+    st1.selected = null;
+    st1.checked = false;
+    document.getElementById('loe1').classList.remove('show');
+    document.getElementById('score1').className = 'score-badge';
+    render1();
+  }
+}
+
+function returnToPool1(cardId) {
+  if (st1.checked) return;
+  delete st1.placement[cardId];
+  st1.selected = null;
+  render1();
+}
+
+function reset1() {
+  st1 = { selected: null, placement: {}, checked: false };
+  document.getElementById('loe1').classList.remove('show');
+  document.getElementById('score1').className = 'score-badge';
+  render1();
+}
+
+function check1() {
+  st1.checked = true;
+  const correct = KARTEN1.filter(k => st1.placement[k.id] === k.correctSlot).length;
+  const score = document.getElementById('score1');
+  score.style.display = 'block';
+  if (correct === 4) { score.className = 'score-badge show perfect'; score.textContent = '🎉 Perfekt! Alle 4 Schritte richtig geordnet!'; }
+  else if (correct >= 2) { score.className = 'score-badge show good'; score.textContent = `⚠️ ${correct}/4 richtig – schau dir die Lösung an!`; }
+  else { score.className = 'score-badge show bad'; score.textContent = `❌ ${correct}/4 richtig – lies nochmal die Erklärung durch.`; }
+  document.getElementById('loe1').classList.add('show');
+  render1();
+}
+
+/* ═══════════════════════════════════════════════════════
+   FALL 2 – RENDER
+   ═══════════════════════════════════════════════════════ */
+function render2() {
+  const pool = document.getElementById('pool2');
+  const bucketsEl = document.getElementById('buckets2');
+  const placed = Object.keys(st2.placement).length;
+  const poolChips = CHIPS2.filter(c => !Object.keys(st2.placement).includes(c.id));
+
+  // Pool
+  pool.innerHTML = '';
+  poolChips.forEach(chip => {
+    const div = document.createElement('div');
+    div.className = 'pool-chip' + (st2.selected === chip.id ? ' selected' : '');
+    div.textContent = chip.text;
+    div.onclick = () => { st2.selected = (st2.selected === chip.id ? null : chip.id); render2(); };
+    pool.appendChild(div);
+  });
+
+  // Buckets
+  bucketsEl.innerHTML = '';
+  BUCKETS2.forEach(bucket => {
+    const div = document.createElement('div');
+    div.className = 'bucket' + (st2.selected !== null ? ' active' : '');
+    div.onclick = () => bucketClick2(bucket.id);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'bucket-label';
+    lbl.style.color = bucket.color;
+    lbl.textContent = bucket.label;
+    div.appendChild(lbl);
+
+    const filledChip = CHIPS2.find(c => st2.placement[c.id] === bucket.id);
+    if (filledChip) {
+      const fc = document.createElement('div');
+      fc.className = 'bucket-chip';
+      fc.style.background = bucket.color + '18';
+      fc.style.border = `1px solid ${bucket.color}55`;
+      fc.style.color = bucket.color;
+      if (st2.checked) {
+        fc.classList.add(filledChip.correctBucket === bucket.id ? 'correct' : 'wrong');
+      }
+      fc.textContent = filledChip.text;
+      fc.onclick = (e) => { e.stopPropagation(); returnToPool2(filledChip.id); };
+      div.appendChild(fc);
+    } else {
+      const emp = document.createElement('div');
+      emp.className = 'bucket-empty';
+      emp.textContent = '← Chip hier einsetzen';
+      div.appendChild(emp);
+    }
+    bucketsEl.appendChild(div);
+  });
+
+  // Progress
+  document.getElementById('prog2-fill').style.width = (placed / 8 * 100) + '%';
+  document.getElementById('prog2-text').textContent = placed + ' / 8 platziert';
+  document.getElementById('check2-btn').disabled = placed < 8;
+}
+
+function bucketClick2(bucketId) {
+  if (!st2.selected && !Object.values(st2.placement).includes(bucketId)) return;
+  if (st2.selected) {
+    const prev = Object.keys(st2.placement).find(id => st2.placement[id] === bucketId);
+    if (prev) delete st2.placement[prev];
+    st2.placement[st2.selected] = bucketId;
+    st2.selected = null;
+    st2.checked = false;
+    document.getElementById('loe2').classList.remove('show');
+    document.getElementById('score2').className = 'score-badge';
+    render2();
+  }
+}
+
+function returnToPool2(chipId) {
+  if (st2.checked) return;
+  delete st2.placement[chipId];
+  st2.selected = null;
+  render2();
+}
+
+function reset2() {
+  st2 = { selected: null, placement: {}, checked: false };
+  document.getElementById('loe2').classList.remove('show');
+  document.getElementById('score2').className = 'score-badge';
+  render2();
+}
+
+function check2() {
+  st2.checked = true;
+  const correct = CHIPS2.filter(c => st2.placement[c.id] === c.correctBucket).length;
+  const score = document.getElementById('score2');
+  score.style.display = 'block';
+  if (correct === 8) { score.className = 'score-badge show perfect'; score.textContent = '🎉 Perfekt! Alle 8 Merkmale richtig zugeordnet!'; }
+  else if (correct >= 5) { score.className = 'score-badge show good'; score.textContent = `⚠️ ${correct}/8 richtig – schau dir die Lösung an!`; }
+  else { score.className = 'score-badge show bad'; score.textContent = `❌ ${correct}/8 richtig – lies nochmal die Erklärung durch.`; }
+  document.getElementById('loe2').classList.add('show');
+  render2();
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT – shuffle data
+   ═══════════════════════════════════════════════════════ */
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+shuffle(KARTEN1);
+shuffle(CHIPS2);
+render1();
+render2();
+</script>
+</body>
+</html>
